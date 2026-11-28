@@ -1,0 +1,52 @@
+INFO:     Started server process [3711]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+INFO:     127.0.0.1:59640 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53850 - "POST /api/app/login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53850 - "GET /api/shop HTTP/1.1" 200 OK
+INFO:     127.0.0.1:32782 - "GET /api/app/history HTTP/1.1" 200 OK
+INFO:     127.0.0.1:32782 - "GET /api/app/inbox HTTP/1.1" 200 OK
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/langchain_google_genai/chat_models.py:3919: UserWarning: Model 'gemini-3.5-flash-lite' uses fixed sampling defaults; the sampling parameter(s) temperature will be ignored.
+  request = self._build_request_config(
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/langchain_google_genai/chat_models.py:3919: UserWarning: Model 'gemini-3.5-flash-lite' uses fixed sampling defaults; the sampling parameter(s) temperature will be ignored.
+  request = self._build_request_config(
+INFO:     127.0.0.1:55324 - "POST /api/app/chat HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50662 - "GET /api/app/inbox HTTP/1.1" 200 OK
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/langchain_google_genai/chat_models.py:3919: UserWarning: Model 'gemini-3.5-flash-lite' uses fixed sampling defaults; the sampling parameter(s) temperature will be ignored.
+  request = self._build_request_config(
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/langchain_google_genai/chat_models.py:3919: UserWarning: Model 'gemini-3.5-flash-lite' uses fixed sampling defaults; the sampling parameter(s) temperature will be ignored.
+  request = self._build_request_config(
+INFO:     127.0.0.1:35284 - "POST /api/app/chat HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34682 - "POST /api/app/chat HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34690 - "GET /api/app/inbox HTTP/1.1" 200 OK
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/langchain_google_genai/chat_models.py:3919: UserWarning: Model 'gemini-3.5-flash-lite' uses fixed sampling defaults; the sampling parameter(s) temperature will be ignored.
+  request = self._build_request_config(
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/langchain_google_genai/chat_models.py:3919: UserWarning: Model 'gemini-3.5-flash-lite' uses fixed sampling defaults; the sampling parameter(s) temperature will be ignored.
+  request = self._build_request_config(
+INFO:     127.0.0.1:54634 - "POST /api/app/chat HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54634 - "GET /api/app/inbox HTTP/1.1" 200 OK
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/langchain_google_genai/chat_models.py:3919: UserWarning: Model 'gemini-3.5-flash-lite' uses fixed sampling defaults; the sampling parameter(s) temperature will be ignored.
+  request = self._build_request_config(
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/langchain_google_genai/chat_models.py:3919: UserWarning: Model 'gemini-3.5-flash-lite' uses fixed sampling defaults; the sampling parameter(s) temperature will be ignored.
+  request = self._build_request_config(
+INFO:     127.0.0.1:46738 - "POST /api/app/chat HTTP/1.1" 200 OK
+INFO:     127.0.0.1:40560 - "GET /api/app/inbox HTTP/1.1" 200 OK
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/langchain_google_genai/chat_models.py:3919: UserWarning: Model 'gemini-3.5-flash-lite' uses fixed sampling defaults; the sampling parameter(s) temperature will be ignored.
+  request = self._build_request_config(
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/langchain_google_genai/chat_models.py:3919: UserWarning: Model 'gemini-3.5-flash-lite' uses fixed sampling defaults; the sampling parameter(s) temperature will be ignored.
+  request = self._build_request_config(
+INFO:     127.0.0.1:50098 - "POST /api/app/chat HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51226 - "GET /api/app/inbox HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51230 - "GET /dashboard HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51230 - "GET /api/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51242 - "GET /api/activity HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51230 - "GET /api/shop HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51230 - "GET /api/activity HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51242 - "GET /api/shop HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51242 - "GET /favicon.ico HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:38550 - "GET /api/shop HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35238 - "GET /api/activity HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35224 - "GET /api/shop HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57456 - "GET /api/app/history HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57456 - "GET /api/app/inbox HTTP/1.1" 200 OK
