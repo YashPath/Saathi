@@ -128,7 +128,13 @@ shot("open_app")
 
 f = fields()
 say(f"  login fields found: {len(f)}")
+size = adb("shell", "wm", "size").split()[-1].split("x")
+W, H = int(size[0]), int(size[1])
+adb("shell", "input", "swipe", str(W // 2), str(H * 3 // 4), str(W // 2), str(H // 4), "300")  # bring the button on screen
+time.sleep(1)
 tap("Server settings")
+time.sleep(1)
+adb("shell", "input", "swipe", str(W // 2), str(H * 3 // 4), str(W // 2), str(H // 4), "300")
 time.sleep(1)
 for i, value in enumerate(["919800000001", "123456", "http://10.0.2.2:8000"]):
     f = fields()  # re-read: the keyboard moves the fields after each tap
