@@ -104,7 +104,7 @@ def wait_reply(timeout=200):
     time.sleep(2)
     end = time.time() + timeout
     while time.time() < end:
-        if "Saathi is working…" not in screen_text():
+        if "Saathi kaam kar raha hai…" not in screen_text():
             return
         time.sleep(3)
     say("  !! reply took longer than %ss" % timeout)
@@ -117,7 +117,7 @@ def chat(text):
         return
     type_into(f[-1], text)
     hide_keyboard()
-    tap("Send")
+    tap("Bhejo")
     wait_reply()
 
 
@@ -128,10 +128,19 @@ shot("open_app")
 
 f = fields()
 say(f"  login fields found: {len(f)}")
-for i, value in enumerate(["http://10.0.2.2:8000", "919800000001", "123456"]):
+tap("Server settings")
+time.sleep(1)
+for i, value in enumerate(["919800000001", "123456", "http://10.0.2.2:8000"]):
     f = fields()  # re-read: the keyboard moves the fields after each tap
     if len(f) > i:
-        type_into(f[i], value)
+        if i == 2:  # server field already holds the default address: clear it first
+            type_into(f[i], "")
+            adb("shell", "input", "keyevent", "KEYCODE_MOVE_END")
+            for _ in range(60):
+                adb("shell", "input", "keyevent", "KEYCODE_DEL")
+            adb("shell", "input", "text", value)
+        else:
+            type_into(f[i], value)
     hide_keyboard()
 shot("login_filled")
 tap("Log in", last=True)
@@ -142,7 +151,7 @@ chat("Sharma ji ka 8000 udhaar likh do aur Gupta ka balance batao")
 shot("credit_and_balance")
 chat("Sharma ne 6000 de diye")
 shot("approval_asked")
-if tap("Haan", wait=3):
+if tap("Haan, save karo", wait=3):
     wait_reply()
     shot("approved")
 chat("Maggi add karo, price 14, GST 18, stock 24, reorder 10")

@@ -14,12 +14,15 @@ import java.io.File
 import java.io.IOException
 import java.util.concurrent.TimeUnit
 
+/** The hosted backend; users never have to type it (it can still be changed under "Server settings"). */
+const val DEFAULT_SERVER = "https://saathi-81v4.onrender.com"
+
 /** Login state kept on the phone: the server address, the login token and who is logged in. */
 class Store(context: Context) {
     private val prefs = context.getSharedPreferences("saathi", Context.MODE_PRIVATE)
 
     var server: String
-        get() = prefs.getString("server", "") ?: ""
+        get() = prefs.getString("server", null)?.ifBlank { null } ?: DEFAULT_SERVER
         set(v) = prefs.edit().putString("server", v.trim().trimEnd('/')).apply()
     var token: String?
         get() = prefs.getString("token", null)
