@@ -123,6 +123,9 @@ class Api(private val store: Store) {
         }
     }
 
+    /** Read-only dashboard data for the native Home screen: "/api/shop", "/api/classes" or "/api/student". */
+    suspend fun dashboard(path: String): JSONObject = call(authed(path).get().build())
+
     suspend fun logout() {
         runCatching { call(authed("/api/app/logout").post(ByteArray(0).toRequestBody()).build()) }
         store.signOut()

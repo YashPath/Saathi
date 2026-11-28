@@ -53,7 +53,11 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.TextRange
+import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
@@ -69,14 +73,14 @@ import kotlinx.coroutines.launch
 import java.io.File
 
 // Brand colours: deep green, warm cream, saffron accent
-private val Ink = Color(0xFF1C2B25)
-private val Green = Color(0xFF2E6B4F)
-private val Cream = Color(0xFFFAF6EE)
-private val Sand = Color(0xFFF0E6D4)
-private val Paper = Color(0xFFFFFDF8)
-private val Accent = Color(0xFFB8611A)
-private val Muted = Color(0xFF5F6B65)
-private val Danger = Color(0xFFB3261E)
+internal val Ink = Color(0xFF1C2B25)
+internal val Green = Color(0xFF2E6B4F)
+internal val Cream = Color(0xFFFAF6EE)
+internal val Sand = Color(0xFFF0E6D4)
+internal val Paper = Color(0xFFFFFDF8)
+internal val Accent = Color(0xFFB8611A)
+internal val Muted = Color(0xFF5F6B65)
+internal val Danger = Color(0xFFB3261E)
 
 private val SaathiColors = lightColorScheme(
     primary = Green, onPrimary = Color.White, secondary = Accent, background = Cream, surface = Cream,
@@ -283,6 +287,7 @@ fun Field(value: String, onChange: (String) -> Unit, label: String, icon: ImageV
 @Composable
 fun Home(store: Store, api: Api, onSignedOut: () -> Unit) {
     var tab by rememberSaveable { mutableIntStateOf(0) }
+    var pending by remember { mutableStateOf<QuickAction?>(null) }  // a Home tile that opens the chat
     val signOut = { store.signOut(); onSignedOut() }
     Scaffold(
         containerColor = Cream,
@@ -290,16 +295,18 @@ fun Home(store: Store, api: Api, onSignedOut: () -> Unit) {
             NavigationBar(containerColor = Paper, tonalElevation = 2.dp) {
                 val colors = NavigationBarItemDefaults.colors(selectedIconColor = Green, selectedTextColor = Green,
                     indicatorColor = Green.copy(alpha = 0.12f))
-                NavigationBarItem(tab == 0, { tab = 0 }, { Icon(Icons.AutoMirrored.Filled.Chat, null) }, label = { Text("Chat") }, colors = colors)
-                NavigationBarItem(tab == 1, { tab = 1 }, { Icon(Icons.Default.Insights, null) }, label = { Text("Dashboard") }, colors = colors)
-                NavigationBarItem(tab == 2, { tab = 2 }, { Icon(Icons.Default.Person, null) }, label = { Text("Account") }, colors = colors)
+                NavigationBarItem(tab == 0, { tab = 0 }, { Icon(Icons.Default.Home, null) }, label = { Text("Home") }, colors = colors)
+                NavigationBarItem(tab == 1, { tab = 1 }, { Icon(Icons.AutoMirrored.Filled.Chat, null) }, label = { Text("Chat") }, colors = colors)
+                NavigationBarItem(tab == 2, { tab = 2 }, { Icon(Icons.Default.Insights, null) }, label = { Text("Dashboard") }, colors = colors)
+                NavigationBarItem(tab == 3, { tab = 3 }, { Icon(Icons.Default.Person, null) }, label = { Text("Account") }, colors = colors)
             }
         },
     ) { pad ->
         Box(Modifier.padding(pad).consumeWindowInsets(pad)) {
             when (tab) {
-                0 -> ChatScreen(store, api, signOut)
-                1 -> DashboardScreen(store)
+                0 -> HomeScreen(store, api, onAction = { pending = it; tab = 1 }, onExpired = signOut)
+                1 -> ChatScreen(store, api, signOut, pending) { pending = null }
+                2 -> DashboardScreen(store)
                 else -> AccountScreen(store, api, signOut)
             }
         }
@@ -333,7 +340,7 @@ sealed class Item {
 }
 
 @Composable
-fun ChatScreen(store: Store, api: Api, onExpired: () -> Unit) {
+fun ChatScreen(store: Store, api: Api, onExpired: () -> Unit, incoming: QuickAction? = null, onUsed: () -> Unit = {}) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     val items = remember { mutableStateListOf<Item>() }
@@ -397,6 +404,8 @@ fun ChatScreen(store: Store, api: Api, onExpired: () -> Unit) {
         work { try { show(api.voice(file)) } finally { file.delete() } }
     }
 
+    LaunchedEffect(incoming) { incoming?.let { useAction(it); onUsed() } }
+
     LaunchedEffect(Unit) {
         try {
             api.history().forEach { (r, text) -> items.add(if (r == "user") Item.Me(text) else Item.Bot(text)) }
@@ -424,7 +433,7 @@ fun ChatScreen(store: Store, api: Api, onExpired: () -> Unit) {
             LazyColumn(Modifier.weight(1f).fillMaxWidth(), state = list, contentPadding = PaddingValues(12.dp),
                 verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 if (!loaded) item { Box(Modifier.fillMaxWidth().padding(24.dp), Alignment.Center) { CircularProgressIndicator(color = Green) } }
-                items(items) { item ->
+                items(items) { item -> Box(Modifier.animateItem()) {
                     when (item) {
                         is Item.Me -> Bubble(item.text, mine = true)
                         is Item.Bot -> Bubble(item.text, mine = false, label = item.label, error = item.error)
@@ -433,7 +442,7 @@ fun ChatScreen(store: Store, api: Api, onExpired: () -> Unit) {
                             onSms = { sms(context, item.share) },
                             onFile = item.share.fileId?.let { id -> fun() { scope.launch { openFile(context, api, FileRef(id, "upi_qr.png")) } } })
                     }
-                }
+                } }
                 if (busy) item { Typing(slow) }
             }
         }
@@ -590,9 +599,23 @@ fun Bubble(text: String, mine: Boolean, label: String? = null, error: Boolean = 
                 .padding(horizontal = 14.dp, vertical = 10.dp),
         ) {
             label?.let { Text(it, color = Accent, fontWeight = FontWeight.SemiBold, style = MaterialTheme.typography.labelSmall) }
-            Text(text, color = if (mine) Color.White else if (error) Danger else Ink, style = MaterialTheme.typography.bodyLarge)
+            Text(if (mine || error) AnnotatedString(text) else highlightMoney(text),
+                color = if (mine) Color.White else if (error) Danger else Ink, style = MaterialTheme.typography.bodyLarge)
         }
     }
+}
+
+private val MONEY = Regex("""₹\s?[\d,]+(\.\d+)?|\b[\d,]+(\.\d+)?\s?(rupaye|rupees|rs\.?)""", RegexOption.IGNORE_CASE)
+
+/** Bold green rupee amounts so the important number in a reply stands out. */
+fun highlightMoney(text: String): AnnotatedString = buildAnnotatedString {
+    var last = 0
+    MONEY.findAll(text).forEach { m ->
+        append(text.substring(last, m.range.first))
+        withStyle(SpanStyle(fontWeight = FontWeight.Bold, color = Green)) { append(m.value) }
+        last = m.range.last + 1
+    }
+    append(text.substring(last))
 }
 
 @Composable
