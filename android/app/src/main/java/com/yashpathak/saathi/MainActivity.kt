@@ -462,7 +462,7 @@ fun ChatScreen(store: Store, api: Api, onExpired: () -> Unit) {
                 Recording(Modifier.weight(1f).height(56.dp))
             } else {
                 OutlinedTextField(input, { input = it }, Modifier.weight(1f),
-                    placeholder = { Text("Yahan likho ya mic dabao…") }, maxLines = 4, shape = RoundedCornerShape(26.dp),
+                    placeholder = { Text("Likho ya mic dabao…") }, maxLines = 4, shape = RoundedCornerShape(26.dp),
                     colors = OutlinedTextFieldDefaults.colors(focusedContainerColor = Cream, unfocusedContainerColor = Cream,
                         unfocusedBorderColor = Sand, focusedBorderColor = Green))
             }
@@ -532,7 +532,7 @@ fun ApprovalBar(options: List<String>, enabled: Boolean, onPick: (String) -> Uni
                     colors = ButtonDefaults.buttonColors(containerColor = if (yes) Green else Danger)) {
                     Icon(if (yes) Icons.Default.Check else Icons.Default.Close, null)
                     Spacer(Modifier.width(6.dp))
-                    Text(if (yes) "Haan, save karo" else "Nahi", fontSize = 16.sp, fontWeight = FontWeight.SemiBold)
+                    Text(if (yes) "Haan" else "Nahi", fontSize = 18.sp, fontWeight = FontWeight.SemiBold)
                 }
             }
         }

@@ -157,7 +157,7 @@ chat("Sharma ji ka 8000 udhaar likh do aur Gupta ka balance batao")
 shot("credit_and_balance")
 chat("Sharma ne 6000 de diye")
 shot("approval_asked")
-if tap("Haan, save karo", wait=3):
+if tap("Haan", last=True, wait=3):
     wait_reply()
     shot("approved")
 chat("Maggi add karo, price 14, GST 18, stock 24, reorder 10")
